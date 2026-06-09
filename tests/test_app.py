@@ -1,32 +1,48 @@
-"""Basic tests for the Flask application"""
-import sys
-sys.path.insert(0, '..')
+import pytest
+from src.app import app
+from src.database import Database
 
-from app import app
-from models import users_db, User
+# TEST COVERAGE ISSUE: Only basic happy path tests, no edge cases (intentional)
 
-def test_get_users():
-    """Test getting all users"""
-    client = app.test_client()
-    response = client.get('/users')
+@pytest.fixture
+def client():
+    app.config['TESTING'] = True
+    with app.test_client() as client:
+        yield client
+
+def test_get_tasks(client):
+    response = client.get('/tasks')
     assert response.status_code == 200
+    assert isinstance(response.json, list)
 
-def test_create_user():
-    """Test creating a new user"""
-    client = app.test_client()
-    response = client.post('/users', json={
-        'name': 'John Doe',
-        'email': 'john@example.com',
-        'age': 30
-    })
+def test_create_task(client):
+    task_data = {
+        'title': 'Test Task',
+        'description': 'Test Description',
+        'status': 'pending'
+    }
+    response = client.post('/tasks', json=task_data)
     assert response.status_code == 201
+    assert response.json['title'] == 'Test Task'
 
-# Missing tests for:
-# - Update user
-# - Delete user
-# - Get user by ID
-# - Search functionality
-# - Error cases
-# - Edge cases
+def test_get_task_by_id(client):
+    # Create a task first
+    task_data = {'title': 'Test Task', 'description': 'Test'}
+    create_response = client.post('/tasks', json=task_data)
+    task_id = create_response.json['id']
+    
+    # Get the task
+    response = client.get(f'/tasks/{task_id}')
+    assert response.status_code == 200
+    assert response.json['id'] == task_id
+
+# TEST COVERAGE ISSUE: Missing tests for:
+# - update_task endpoint
+# - delete_task endpoint
+# - search_tasks endpoint
+# - Error cases (404, 400, 500)
+# - Input validation
+# - SQL injection attempts
+# - Edge cases (empty strings, special characters, etc.)
 
 # Made with Bob

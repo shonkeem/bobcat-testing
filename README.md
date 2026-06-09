@@ -1,62 +1,87 @@
-# PR-Agent Testing Repository
+# TaskMaster API
 
-A simple Python Flask application designed to test and evaluate PR-agent tools like Qodo, Aikido Security, and Code Rabbit.
+A simple REST API for task management built with Flask. This is a test repository designed to evaluate various PR-agent tools (Qodo, Aikido Security, CodeRabbit, etc.).
 
 ## Purpose
 
-This repository contains intentional code quality issues, security vulnerabilities, and architectural patterns to comprehensively test PR-agent capabilities across multiple dimensions:
-
-- **Code Quality Analysis**: Complexity, maintainability, documentation
-- **Security Detection**: Vulnerabilities, dependency issues, best practices
-- **Test Coverage**: Missing tests, test quality suggestions
-- **Breaking Changes**: API compatibility, migration guidance
-- **Refactoring Suggestions**: Architectural improvements
-
-## Application Overview
-
-A basic REST API for user management with the following endpoints:
-
-- `GET /users` - List all users
-- `GET /users/<id>` - Get user by ID
-- `POST /users` - Create new user
-- `PUT /users/<id>` - Update user
-- `DELETE /users/<id>` - Delete user
+This repository contains intentional code quality, security, and documentation issues to help test and compare different PR-agent tools. It includes:
+- Base implementation with various issues
+- Multiple pull requests showcasing different scenarios
+- Evaluation criteria for comparing tools
 
 ## Setup
 
+### Prerequisites
+- Python 3.8+
+- pip
+
+### Installation
+
 ```bash
+# Clone the repository
+git clone <repository-url>
+cd taskmaster-api
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate  # On Windows: venv\Scripts\activate
+
 # Install dependencies
 pip install -r requirements.txt
 
 # Run the application
-python app.py
+python src/app.py
+```
 
-# Run tests
-python -m pytest tests/
+## API Endpoints
+
+- `GET /tasks` - List all tasks
+- `POST /tasks` - Create a new task
+- `GET /tasks/<id>` - Get a specific task
+- `PUT /tasks/<id>` - Update a task
+- `DELETE /tasks/<id>` - Delete a task
+- `GET /tasks/search?q=<query>` - Search tasks
+
+## Testing
+
+```bash
+pytest tests/
+```
+
+## Project Structure
+
+```
+taskmaster-api/
+├── src/
+│   ├── app.py          # Main Flask application
+│   ├── models.py       # Data models
+│   ├── database.py     # Database operations
+│   └── utils.py        # Helper functions
+├── tests/
+│   └── test_app.py     # Unit tests
+└── docs/
+    └── API.md          # API documentation
 ```
 
 ## Testing PR-Agent Tools
 
-This repository includes three strategic pull requests:
+This repository is designed to test PR-agent tools. See the open pull requests for various scenarios:
 
-1. **PR #1**: Feature addition with code quality issues
-2. **PR #2**: Security vulnerability fixes and dependency updates
-3. **PR #3**: Refactoring with breaking changes and improved test coverage
-
-Each PR is designed to test different aspects of PR-agent tools.
+1. **PR #1: Add User Authentication** - Tests security, code quality, and documentation detection
+2. **PR #2: Fix Security Vulnerabilities** - Tests security scanning and incomplete fix detection
+3. **PR #3: Refactor Database Layer** - Tests refactoring analysis and architectural suggestions
 
 ## Evaluation Criteria
 
-When testing PR-agent tools, evaluate:
-
-- ✅ Code quality suggestions (complexity, naming, duplication)
-- ✅ Security vulnerability detection
-- ✅ Test coverage analysis
-- ✅ Documentation quality
-- ✅ Breaking change identification
-- ✅ False positive rate
-- ✅ Response time and usability
+When testing PR-agent tools on this repository, evaluate:
+- Security vulnerability detection
+- Code quality issue identification
+- Documentation gap detection
+- Test coverage suggestions
+- Performance issue detection
+- Breaking change identification
+- Suggestion quality and actionability
 
 ## License
 
-MIT License - This is a testing repository for educational purposes.
+MIT License - This is a test repository for educational purposes.
